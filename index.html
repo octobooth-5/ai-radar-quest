@@ -31,6 +31,47 @@
     .agent-tile small{display:block;font-size:10px;overflow-wrap:anywhere}
     .agent-tile .agent-source{margin-top:3px;color:var(--agent-light);font-size:9px}
     .agent-run{background:var(--agent-ink);color:var(--agent-dark);border-radius:8px;font-size:19px;width:30px;height:32px;padding:0;line-height:1}
+    [data-job="transversal"]{--job-bg:#edf1e6;--job-ink:#457451}
+    [data-job="production"]{--job-bg:#f9e4d6;--job-ink:#9c492b}
+    [data-job="maintenance"]{--job-bg:#dfeef5;--job-ink:#29647d}
+    [data-job="qualite"]{--job-bg:#dfefe7;--job-ink:#2d7155}
+    [data-job="supply"]{--job-bg:#ece5f7;--job-ink:#6a4995}
+    [data-job="energie"]{--job-bg:#f1eed5;--job-ink:#74651f}
+    [data-job="innovation"]{--job-bg:#f5e1ed;--job-ink:#98466f}
+    .avatar[data-job],.author .avatar[data-job],.podium-person.first .avatar[data-job]{background:var(--job-bg);color:var(--job-ink);border-color:var(--job-bg)}
+    .team-panel{margin-bottom:25px}
+    .team-intro{font-size:11px;color:var(--muted);margin-bottom:15px}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+    .member-card{border:1px solid var(--line);border-radius:11px;background:#fdfdfa;padding:15px;min-width:0}
+    .member-card.current{border-color:var(--job-ink);box-shadow:inset 0 3px 0 var(--job-ink)}
+    .member-heading{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+    .member-heading>div{min-width:0}
+    .member-heading h3{font-size:14px;overflow-wrap:anywhere}
+    .job-label{display:block;font-size:10px;color:var(--job-ink)}
+    .member-mission{font-size:11px;color:var(--muted);min-height:34px}
+    .member-stats{display:flex;gap:12px;flex-wrap:wrap;margin:11px 0;font-size:10px;color:var(--muted)}
+    .member-stats strong{color:var(--ink)}
+    .member-actions{display:flex;gap:7px}
+    .member-actions .btn{font-size:10px;padding:7px 10px}
+    .member-actions .btn:first-child{background:var(--job-bg);color:var(--job-ink);border-color:transparent}
+    .member-card .progress{background:var(--job-bg);height:4px;margin-bottom:12px}
+    .member-card .progress-fill{background:var(--job-ink)}
+    .attribution-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px;margin-bottom:12px;background:#f6f8f0;border:1px solid var(--line);border-radius:8px}
+    .attribution-note{font-size:11px;color:var(--green);align-self:center;overflow-wrap:anywhere}
+    .member-dialog-header{display:flex;gap:13px;align-items:center;margin-bottom:15px}
+    .member-dialog-header .avatar{width:52px;height:52px;font-size:17px}
+    .member-dialog-header h2{margin:0;overflow-wrap:anywhere}
+    .member-dialog-progress{margin:10px 0 18px}
+    .member-dialog-progress .progress{background:var(--job-bg)}
+    .member-dialog-progress .progress-fill{background:var(--job-ink)}
+    .member-links{display:grid;gap:8px;margin-top:13px;max-height:240px;overflow-y:auto}
+    .member-link{padding:10px 12px;background:white;border:1px solid var(--line);border-radius:8px;font-size:12px;text-decoration:none;overflow-wrap:anywhere}
+    .member-link:hover{border-color:var(--job-ink)}
+    .member-link small{display:block;margin-top:3px;font-size:10px;color:var(--muted)}
+    .member-badges{font-size:11px;color:var(--job-ink);margin-bottom:18px}
+    .author-job{display:block;font-size:9px;color:var(--job-ink);margin-top:2px}
+    .field[hidden]{display:none}
+    @media(max-width:460px){.attribution-row{grid-template-columns:1fr}.team-panel>.section-head{align-items:flex-start}.team-panel>.section-head .btn{font-size:10px;padding:8px}.member-dialog-header h2{font-size:18px}}
     @keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 0 9px #e8623505}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes fall{to{transform:translateY(105vh) rotate(600deg);opacity:0}}
     @media(min-width:1500px){.main{padding:0 60px 40px}.layout{grid-template-columns:minmax(0,1fr) 340px}.card-art{height:135px}}
     @media(max-width:1100px){.main{padding:0 24px 30px}.layout{grid-template-columns:minmax(0,1fr) 280px;gap:18px}.radar-wrap{margin:0}.hero h1{font-size:36px}.panel{padding:17px}.cards{grid-template-columns:1fr}.card-art{height:95px}.metrics{gap:9px}.metric{padding:13px}.metric .symbol{display:none}}
@@ -44,6 +85,7 @@
     <nav class="rail" aria-label="Navigation principale">
       <a class="logo" href="#" aria-label="Accueil AI Radar Quest">◎</a>
       <a class="nav-icon active" href="#veille" aria-label="Radar de veille">◈</a>
+      <a class="nav-icon" href="#equipe" aria-label="Espaces des membres de l'équipe">♧</a>
       <a class="nav-icon" href="#soumettre" aria-label="Soumettre une découverte">＋</a>
       <a class="nav-icon" href="#classement" aria-label="Classement">♜</a>
       <a class="nav-icon" href="#badges" aria-label="Badges">✧</a>
@@ -64,12 +106,18 @@
         <div class="metric"><div><small>Votes de la communauté</small><strong id="stat-votes">0</strong></div><span class="symbol">↗</span></div>
         <div class="metric"><div><small>XP collectifs</small><strong id="stat-xp">0</strong></div><span class="symbol">✧</span></div>
       </section>
+      <section class="panel team-panel" id="equipe">
+        <div class="section-head"><h2>♧ Les espaces de votre équipe <span class="mini" id="team-count"></span></h2><button class="btn secondary" id="add-member">＋ Ajouter un membre</button></div>
+        <p class="team-intro">Un persona métier, une veille, une progression pour chacun. Créez les membres de votre équipe ou personnalisez votre profil existant. Ces espaces restent locaux, sans connexion ni compte distant.</p>
+        <div class="team-grid" id="team-grid"></div>
+      </section>
       <div class="layout">
         <div>
           <div class="quest"><span class="quest-icon">⚑</span><div class="quest-copy"><h3>Votre quête : éclairez un métier de l'industrie</h3><p id="quest-text">Partagez votre premier cas d'usage concret et débloquez le badge Éclaireur.</p></div><span class="quest-reward">+10 XP / découverte</span></div>
           <section class="panel submit-panel" id="soumettre">
             <div class="section-head"><h2>＋ Une découverte à partager ?</h2><span class="xp-pill">+10 XP</span></div>
             <form id="submission">
+              <div class="attribution-row"><div class="field"><label for="submission-author">Partager avec le profil de</label><select id="submission-author" aria-label="Profil associé à cette découverte"></select></div><p class="attribution-note" id="attribution-note" aria-live="polite"></p></div>
               <div class="url-row"><div class="input-wrap"><span aria-hidden="true">↗</span><input id="url" type="url" placeholder="Collez le lien d'une actu ou d'un cas d'usage IA…" aria-label="Lien de la découverte" required maxlength="2048"></div><button class="btn" type="submit">Ajouter au radar ↗</button></div>
               <div class="form-grid"><div class="field"><label for="title">Titre · suggéré automatiquement à partir du lien</label><input id="title" placeholder="Un titre clair pour votre équipe" maxlength="160"></div><div class="field"><label for="kind">Type de découverte</label><select id="kind"><option>Actualité</option><option>Cas d'usage</option></select></div></div>
               <div class="form-grid"><div class="field"><label for="summary">L'intérêt pour nos métiers (facultatif)</label><input id="summary" maxlength="500" placeholder="Maintenance, qualité, production… quel impact ?"></div><div class="field"><label for="topic">Métier / thème</label><select id="topic"><option>Industrie</option><option>Production</option><option>Maintenance</option><option>Qualité</option><option>Supply chain</option><option>Robotique</option><option>Énergie</option></select></div></div>
@@ -94,13 +142,23 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <dialog id="profile-dialog"><h2>Un nouvel éclaireur</h2><p>Un profil local, humain ou agent. Les profils ne constituent pas une authentification.</p><form id="profile-form"><div class="field"><label for="new-name">Nom du contributeur</label><input id="new-name" required maxlength="40" placeholder="Ex. Camille ou Agent maintenance"></div><div class="field" style="margin-top:12px"><label for="new-type">Type de profil</label><select id="new-type"><option value="human">Humain</option><option value="agent">Agent</option></select></div><p class="feedback" id="profile-error" role="status"></p><div class="dialog-actions"><button class="btn secondary" type="button" data-close="profile-dialog">Annuler</button><button class="btn">Créer le profil</button></div></form></dialog>
+  <dialog id="profile-dialog"><h2 id="profile-dialog-title">Un nouvel éclaireur</h2><p>Choisissez un persona métier. Le profil sera associé à chaque lien partagé sous son nom. Les noms saisis restent dans ce navigateur et ne sont pas publiés sur GitHub.</p><form id="profile-form"><div class="field"><label for="new-name">Nom du contributeur</label><input id="new-name" required maxlength="40" placeholder="Prénom ou pseudonyme"></div><div class="field" style="margin-top:12px"><label for="new-type">Type de profil</label><select id="new-type"><option value="human">Humain</option><option value="agent">Agent</option></select></div><div class="field" id="persona-field" style="margin-top:12px"><label for="new-persona">Persona métier</label><select id="new-persona"></select><p class="mini" id="persona-hint"></p></div><p class="feedback" id="profile-error" role="status"></p><div class="dialog-actions"><button class="btn secondary" type="button" data-close="profile-dialog">Annuler</button><button class="btn" id="save-profile">Créer le profil</button></div></form></dialog>
+  <dialog id="member-dialog" aria-labelledby="member-space-title"><div id="member-space"></div><div class="dialog-actions"><button class="btn secondary" type="button" data-close="member-dialog">Fermer</button><button class="btn secondary" id="edit-member">Modifier le profil</button><button class="btn" id="share-as-member">Partager un lien</button></div></dialog>
   <dialog id="import-dialog"><h2>Connectez vos agents au radar</h2><p>Collez un tableau JSON de résultats sourcés. Chaque entrée doit contenir <b>url</b>, <b>title</b> et <b>author</b>. Facultatifs : summary, kind (« Actualité » ou « Cas d'usage »), topic. Import atomique : les liens déjà présents sont ignorés, les entrées invalides bloquent l'import. Les sources importées ne sont pas automatiquement vérifiées.</p><form id="import-form"><textarea id="import-json" aria-label="Résultats JSON des agents" required placeholder='[{"url":"https://exemple.fr/article","title":"IA pour la maintenance","author":"Agent industrie","kind":"Cas d’usage","topic":"Maintenance","summary":"Résultat à examiner par la practice."}]'></textarea><p class="feedback" id="import-error" role="status"></p><div class="dialog-actions"><button class="btn secondary" type="button" data-close="import-dialog">Annuler</button><button class="btn">Importer les découvertes</button></div></form></dialog>
   <script>
     "use strict";
     const KEY = "ai-radar-quest-v1", ACTIVE_KEY = "ai-radar-active-v1";
     const $ = id => document.getElementById(id);
     const topics = ["Industrie","Production","Maintenance","Qualité","Supply chain","Robotique","Énergie"];
+    const memberPersonas=[
+      {id:"transversal",label:"Veille transversale",icon:"◎",topic:"Industrie",mission:"Relier les découvertes IA aux enjeux de toute la practice."},
+      {id:"production",label:"Responsable production",icon:"▥",topic:"Production",mission:"Améliorer les processus, les ateliers et la performance industrielle."},
+      {id:"maintenance",label:"Expert maintenance",icon:"⚙",topic:"Maintenance",mission:"Anticiper les pannes et fiabiliser les équipements."},
+      {id:"qualite",label:"Référent qualité",icon:"◈",topic:"Qualité",mission:"Détecter les défauts et sécuriser les contrôles."},
+      {id:"supply",label:"Pilote supply chain",icon:"⇄",topic:"Supply chain",mission:"Optimiser les prévisions, les flux et la logistique."},
+      {id:"energie",label:"Référent énergie",icon:"ϟ",topic:"Énergie",mission:"Réduire les consommations et éclairer la transition industrielle."},
+      {id:"innovation",label:"Consultant innovation IA",icon:"✧",topic:"Industrie",mission:"Décrypter les nouveaux outils et transformer les idées en cas d'usage."}
+    ];
     const nvidia={name:"NVIDIA",url:"https://blogs.nvidia.com/feed/"};
     const huggingFace={name:"Hugging Face",url:"https://huggingface.co/blog/feed.xml"};
     const agents=[
@@ -146,6 +204,7 @@
       const ids = new Set(), links = new Set(), cards = new Set();
       for(const u of data.users) {
         if(typeof u.id!=="string"||!u.id||ids.has(u.id)||typeof u.name!=="string"||!u.name.trim()||u.name.length>40||!["human","agent"].includes(u.type)) throw new Error("Profil sauvegardé invalide.");
+        if(u.persona!==undefined&&(u.type!=="human"||!memberPersonas.some(persona=>persona.id===u.persona)))throw new Error("Persona métier sauvegardé invalide.");
         ids.add(u.id);
       }
       for(const c of data.cards) {
@@ -161,15 +220,17 @@
     let active="you";
     try { active=sessionStorage.getItem(ACTIVE_KEY)||localStorage.getItem(ACTIVE_KEY)||"you"; } catch(error) { storageError ||= "Le navigateur bloque le stockage : "+error.message; }
     if(!state.users.some(u=>u.id===active)) active=state.users[0].id;
-    let filter="Tous", toastTimer, suggestedTitle="";
+    let filter="Tous", toastTimer, suggestedTitle="", editingProfile=null, viewedMember=null;
     const esc = value => String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const initials = name => name.split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();
+    const jobForUser = user => user?.type==="human" ? memberPersonas.find(persona=>persona.id===(user.persona||"transversal")) : undefined;
     const personaForUser = user => user?.type==="agent" ? agents.find(agent=>agent.name.toLowerCase()===user.name.toLowerCase()) : undefined;
     const personaForCard = (card,user) => card.reference ? agents.find(agent=>agent.id===referencePersonas[card.id]) : personaForUser(user);
     const portrait = agent => `<svg class="portrait" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${agent.face}</svg>`;
     function avatar(user,id="") {
       const agent=personaForUser(user);
-      return `<span class="avatar"${id?` id="${esc(id)}"`:""}${agent?` data-persona="${agent.id}"`:""} aria-hidden="true">${agent?portrait(agent):user?esc(initials(user.name)):"—"}</span>`;
+      const job=jobForUser(user);
+      return `<span class="avatar"${id?` id="${esc(id)}"`:""}${agent?` data-persona="${agent.id}"`:""}${job?` data-job="${job.id}"`:""} aria-hidden="true">${agent?portrait(agent):user?esc(initials(user.name)):"—"}</span>`;
     }
     const number = n => new Intl.NumberFormat("fr-FR").format(n);
     const uuid = () => crypto.randomUUID();
@@ -195,12 +256,19 @@
       state=next; render();
     }
     function selectProfile(id) {
+      if(!state.users.some(user=>user.id===id)){toast("Ce profil n'existe plus. Choisissez un membre de l'équipe.");return;}
       active=id;render();
+      const job=jobForUser(state.users.find(user=>user.id===active));
+      if(job)$("topic").value=job.topic;
       try{sessionStorage.setItem(ACTIVE_KEY,active);localStorage.setItem(ACTIVE_KEY,active);}
       catch(error){toast("Profil changé, mais sélection non sauvegardée : "+error.message);}
     }
     function render() {
-      $("profile").innerHTML=state.users.map(u=>`<option value="${esc(u.id)}">${esc(u.name)}${u.type==="agent"?" · agent":""}</option>`).join("");
+      const options=state.users.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} · ${esc(jobForUser(u)?.label||"agent")}</option>`).join("");
+      $("profile").innerHTML=options;$("submission-author").innerHTML=options;
+      $("submission-author").value=active;
+      const current=state.users.find(user=>user.id===active), currentJob=jobForUser(current);
+      $("attribution-note").textContent=`${currentJob?.icon||"⌘"} ${current.name} · ${currentJob?.label||"Agent"} recevra les 10 XP et les votes de cette découverte.`;
       $("profile").value=active; $("profile-avatar").outerHTML=avatar(state.users.find(u=>u.id===active),"profile-avatar");
       const s=stats(active), level=Math.floor(s.xp/100)+1, progress=s.xp%100;
       $("stat-cards").textContent=number(state.cards.length);$("stat-people").textContent=number(state.users.filter(u=>stats(u.id).submissions>0||state.cards.some(c=>c.voters.includes(u.id))).length);
@@ -215,11 +283,43 @@
       const ranked=state.users.map(u=>({...u,...stats(u.id)})).sort((a,b)=>b.xp-a.xp||a.name.localeCompare(b.name,"fr")).slice(0,3);
       $("podium").innerHTML=[1,0,2].map(index=>{const u=ranked[index];return `<div class="podium-person ${index===0?"first":index===2?"third":""}">${index===0?'<div class="crown" aria-hidden="true">♛</div>':""}${avatar(u)}<div class="podium-name">${u?esc(u.name):"Place libre"}</div><div class="podium-xp">${u?number(u.xp)+" XP":"À vous de jouer"}</div><div class="podium-block">${index+1}</div></div>`}).join("");
       renderCards();
+      renderTeam();
+      if($("member-dialog").open)renderMemberSpace();
+    }
+    function renderTeam() {
+      const members=state.users.filter(user=>user.type==="human");
+      $("team-count").textContent=`· ${members.length} membre(s)`;
+      $("team-grid").innerHTML=members.map(user=>{
+        const job=jobForUser(user), s=stats(user.id), badges=badgeDefs.filter(b=>b.test(s)).length;
+        return `<article class="member-card ${active===user.id?"current":""}" data-job="${job.id}"><div class="member-heading">${avatar(user)}<div><h3>${esc(user.name)}</h3><span class="job-label">${job.icon} ${job.label}${active===user.id?" · actif":""}</span></div></div><p class="member-mission">${job.mission}</p><div class="member-stats"><span><strong>${s.submissions}</strong> lien(s)</span><span><strong>${number(s.xp)}</strong> XP</span><span><strong>${badges}/3</strong> badges</span></div><div class="progress" aria-hidden="true"><div class="progress-fill" style="width:${s.xp%100}%"></div></div><div class="member-actions"><button class="btn secondary" data-member-space="${esc(user.id)}">Voir son espace</button><button class="btn secondary" data-member-share="${esc(user.id)}">Partager un lien ↗</button></div></article>`;
+      }).join("")||'<div class="empty">Ajoutez le premier membre de votre équipe.</div>';
+    }
+    function renderMemberSpace() {
+      const user=state.users.find(user=>user.id===viewedMember&&user.type==="human");
+      if(!user){$("member-dialog").close();toast("Ce membre n'est plus disponible.");return;}
+      const job=jobForUser(user), s=stats(user.id), badges=badgeDefs.filter(b=>b.test(s));
+      const cards=state.cards.filter(card=>card.author===user.id).sort((a,b)=>b.created-a.created);
+      $("member-space").innerHTML=`<div data-job="${job.id}"><div class="member-dialog-header">${avatar(user)}<div><h2 id="member-space-title">${esc(user.name)}</h2><span class="job-label">${job.icon} ${job.label}</span></div></div><p>${job.mission}</p><div class="member-stats"><span><strong>${s.submissions}</strong> contribution(s)</span><span><strong>${s.votes}</strong> vote(s) reçu(s)</span><span><strong>${number(s.xp)}</strong> XP · niveau ${Math.floor(s.xp/100)+1}</span></div><div class="member-dialog-progress"><div class="progress" role="progressbar" aria-label="Progression de ${esc(user.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.xp%100}"><div class="progress-fill" style="width:${s.xp%100}%"></div></div></div><div class="member-badges">${badges.length?badges.map(b=>`${b.icon} ${b.name}`).join(" · "):"Les badges se débloquent avec les contributions et les votes."}</div><h3 style="font-size:14px">Sa veille personnelle</h3><div class="member-links">${cards.length?cards.map(card=>`<a class="member-link" href="${esc(card.url)}" target="_blank" rel="noopener noreferrer">${esc(card.title)} ↗<small>${esc(card.kind)} · ${esc(card.topic)} · ${card.voters.length} vote(s)</small></a>`).join(""):'<p>Aucun lien partagé. Sa première découverte lui rapportera 10 XP !</p>'}</div></div>`;
+    }
+    function openMemberSpace(id) {viewedMember=id;renderMemberSpace();if(state.users.some(user=>user.id===id&&user.type==="human"))$("member-dialog").showModal();}
+    function shareAsMember(id) {selectProfile(id);$("member-dialog").close();$("soumettre").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});$("url").focus({preventScroll:true});}
+    function updatePersonaHint() {
+      $("persona-field").hidden=$("new-type").value!=="human";
+      $("persona-hint").textContent=memberPersonas.find(persona=>persona.id===$("new-persona").value).mission;
+    }
+    function openProfileEditor(id=null) {
+      const user=id?state.users.find(user=>user.id===id):null;
+      editingProfile=user?.id||null;$("profile-form").reset();$("profile-error").textContent="";
+      $("new-type").disabled=!!user;$("new-name").value=user?.name||"";$("new-type").value=user?.type||"human";
+      $("new-persona").value=user?.persona||"transversal";
+      $("profile-dialog-title").textContent=user?"Personnaliser son espace":"Un nouvel éclaireur";
+      $("save-profile").textContent=user?"Enregistrer le profil":"Créer le profil";
+      updatePersonaHint();$("profile-dialog").showModal();
     }
     function renderCards() {
       const query=$("search").value.toLocaleLowerCase("fr"), sort=$("sort").value;
       const cards=state.cards.map(card=>{const user=state.users.find(u=>u.id===card.author);return {card,user,agent:personaForCard(card,user)};})
-        .filter(({card:c,user,agent})=>(filter==="Tous"||c.kind===filter)&&[c.title,c.summary,c.topic,new URL(c.url).hostname,user.name,agent?.name,agent?.role].join(" ").toLocaleLowerCase("fr").includes(query))
+        .filter(({card:c,user,agent})=>(filter==="Tous"||c.kind===filter)&&[c.title,c.summary,c.topic,new URL(c.url).hostname,user.name,jobForUser(user)?.label,agent?.name,agent?.role].join(" ").toLocaleLowerCase("fr").includes(query))
         .sort(({card:a},{card:b})=>sort==="popular"?b.voters.length-a.voters.length||b.created-a.created:b.created-a.created);
       $("feed-count").textContent=cards.length;
       $("cards").innerHTML=cards.length?cards.map(({card:c,user,agent},i)=>{
@@ -227,7 +327,8 @@
         const art=agent?`<span class="art-persona">${agent.name}<small>${agent.role}</small></span>${portrait(agent)}`
           :`<span class="art-icon">${c.topic==="Production"?"▥ ◇":c.topic==="Qualité"?"◈ ✓":c.kind==="Actualité"?"⌘ ◎":"⌁ ◇"}</span>`;
         const credit=c.reference&&agent?`<small class="agent-label">THÈME DE ${agent.name.toUpperCase()}</small>`:user.type==="agent"?'<small class="agent-label">AGENT · À VALIDER</small>':"";
-        return `<article class="card"><div class="card-art" data-kind="${esc(c.kind)}"${agent?` data-persona="${agent.id}"`:""} aria-hidden="true"><div class="art-lines"></div>${art}<span class="art-label">${esc(c.topic)} / ${esc(c.kind)}</span><span class="card-number">SIGNAL ${String(i+1).padStart(3,"0")}</span></div><div class="card-body"><div class="card-top"><span class="category">${esc(c.kind)}</span><span class="card-date">${c.reference?"Référence":new Intl.DateTimeFormat("fr",{day:"numeric",month:"short"}).format(c.created)}</span></div><h3><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)} ↗</a></h3><p>${esc(c.summary||"Découverte partagée avec la practice. Consultez la source pour examiner son intérêt métier.")}</p><span class="source">↗ ${esc(new URL(c.url).hostname.replace(/^www\./,""))}</span><div class="card-footer"><div class="author">${avatar(user)}<span>${esc(user.name)}${credit}</span></div><button class="vote ${selected?"selected":""}" data-vote="${esc(c.id)}" aria-pressed="${selected}" aria-label="${selected?"Retirer le vote":"Voter"} pour ${esc(c.title)}">↑ ${c.voters.length}</button></div></div></article>`;
+        const job=jobForUser(user), memberCredit=job?`<small class="author-job" data-job="${job.id}">${job.icon} ${job.label}</small>`:"";
+        return `<article class="card"><div class="card-art" data-kind="${esc(c.kind)}"${agent?` data-persona="${agent.id}"`:""} aria-hidden="true"><div class="art-lines"></div>${art}<span class="art-label">${esc(c.topic)} / ${esc(c.kind)}</span><span class="card-number">SIGNAL ${String(i+1).padStart(3,"0")}</span></div><div class="card-body"><div class="card-top"><span class="category">${esc(c.kind)}</span><span class="card-date">${c.reference?"Référence":new Intl.DateTimeFormat("fr",{day:"numeric",month:"short"}).format(c.created)}</span></div><h3><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)} ↗</a></h3><p>${esc(c.summary||"Découverte partagée avec la practice. Consultez la source pour examiner son intérêt métier.")}</p><span class="source">↗ ${esc(new URL(c.url).hostname.replace(/^www\./,""))}</span><div class="card-footer"><div class="author">${avatar(user)}<span>${esc(user.name)}${memberCredit}${credit}</span></div><button class="vote ${selected?"selected":""}" data-vote="${esc(c.id)}" aria-pressed="${selected}" aria-label="${selected?"Retirer le vote":"Voter"} pour ${esc(c.title)}">↑ ${c.voters.length}</button></div></div></article>`;
       }).join(""):'<div class="empty">Aucun signal ici pour le moment. Partagez la première découverte !</div>';
     }
     function prepareEntry(input) {
@@ -269,7 +370,7 @@
         const url=canonical($("url").value);if(state.cards.some(c=>duplicateKey(c.url)===duplicateKey(url)))throw new Error("Doublon bloqué : cette découverte est déjà au radar.");
         const title=$("title").value.trim()||suggestTitle(url), before=stats(active), next=structuredClone(state);
         next.cards.push({id:uuid(),url,title,summary:$("summary").value.trim(),kind:$("kind").value,topic:$("topic").value,author:active,created:Date.now(),voters:[],reference:false});
-        commit(next);$("submission").reset();suggestedTitle="";feedback.classList.add("ok");feedback.textContent="Découverte ajoutée au radar. +10 XP !";
+        commit(next);$("submission").reset();$("submission-author").value=active;$("topic").value=jobForUser(state.users.find(user=>user.id===active))?.topic||"Industrie";suggestedTitle="";feedback.classList.add("ok");feedback.textContent="Découverte ajoutée au radar. +10 XP !";
         const badges=badgeDefs.filter(b=>!b.test(before)&&b.test(stats(active)));toast(badges.length?"+10 XP · Badge "+badges.map(b=>b.name).join(", ")+" débloqué !":"+10 XP · Votre signal est au radar !");celebrate();
       } catch(error) { feedback.textContent=error.message; }
     });
@@ -290,14 +391,33 @@
     }));
     $("search").addEventListener("input",renderCards);$("sort").addEventListener("change",renderCards);
     $("profile").addEventListener("change",()=>selectProfile($("profile").value));
-    $("add-profile").addEventListener("click",()=>$("profile-dialog").showModal());
+    $("submission-author").addEventListener("change",()=>selectProfile($("submission-author").value));
+    $("add-profile").addEventListener("click",()=>openProfileEditor());
+    $("add-member").addEventListener("click",()=>openProfileEditor());
+    $("new-persona").innerHTML=memberPersonas.map(persona=>`<option value="${persona.id}">${persona.icon} ${persona.label}</option>`).join("");
+    $("new-persona").addEventListener("change",updatePersonaHint);
+    $("new-type").addEventListener("change",updatePersonaHint);
+    $("team-grid").addEventListener("click",event=>{
+      const space=event.target.closest("[data-member-space]"), share=event.target.closest("[data-member-share]");
+      if(space)openMemberSpace(space.dataset.memberSpace);
+      if(share)shareAsMember(share.dataset.memberShare);
+    });
+    $("edit-member").addEventListener("click",()=>{$("member-dialog").close();openProfileEditor(viewedMember);});
+    $("share-as-member").addEventListener("click",()=>shareAsMember(viewedMember));
     document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
     $("profile-form").addEventListener("submit",event=>{
       event.preventDefault();try{
         const name=$("new-name").value.trim();if(!name)throw new Error("Indiquez un nom.");
-        if(state.users.some(u=>u.name.toLocaleLowerCase("fr")===name.toLocaleLowerCase("fr")))throw new Error("Ce nom de contributeur existe déjà.");
-        const next=structuredClone(state), user={id:uuid(),name,type:$("new-type").value};next.users.push(user);commit(next);selectProfile(user.id);
-        $("profile-dialog").close();$("profile-form").reset();$("profile-error").textContent="";toast("Bienvenue "+name+" · votre quête commence !");
+        if(state.users.some(u=>u.id!==editingProfile&&u.name.toLocaleLowerCase("fr")===name.toLocaleLowerCase("fr")))throw new Error("Ce nom de contributeur existe déjà.");
+        const next=structuredClone(state);
+        let user=editingProfile?next.users.find(u=>u.id===editingProfile):{id:uuid(),type:$("new-type").value};
+        if(!user)throw new Error("Ce profil n'est plus disponible. Ouvrez à nouveau l'espace équipe.");
+        user.name=name;
+        if(user.type==="human")user.persona=$("new-persona").value;
+        if(!editingProfile)next.users.push(user);
+        commit(next);selectProfile(user.id);
+        $("profile-dialog").close();$("profile-form").reset();$("profile-error").textContent="";toast(editingProfile?"Profil actualisé · contributions et XP conservés.":"Bienvenue "+name+" · votre quête commence !");
+        editingProfile=null;
       }catch(error){$("profile-error").textContent=error.message;}
     });
     $("open-import").addEventListener("click",()=>$("import-dialog").showModal());
