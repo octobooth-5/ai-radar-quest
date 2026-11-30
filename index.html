@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23242c27'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23dbeab6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23dbeab6'/%3E%3C/svg%3E">
+  <title>AI Radar Quest — La veille qui fait avancer l'industrie</title>
+  <style>
+    :root{--bg:#f7f6f2;--ink:#242c27;--muted:#73796f;--line:#e3e5dc;--accent:#e86235;--green:#457451;--lime:#dbeab6;--white:#fff;--shadow:0 8px 30px #27352a06}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button{border:0}h1,h2,h3,p{margin:0}button{transition:transform .18s,background .18s}button:hover:not(:disabled){transform:translateY(-2px)}.shell{display:grid;grid-template-columns:82px 1fr;min-height:100vh}.rail{border-right:1px solid var(--line);background:#fdfdf9;display:flex;align-items:center;flex-direction:column;gap:22px;padding:25px 0;position:sticky;top:0;height:100vh}.logo{width:40px;height:40px;background:var(--ink);color:var(--lime);display:grid;place-items:center;border-radius:13px;font-size:27px}.nav-icon{width:42px;height:42px;border-radius:12px;background:transparent;font-size:21px;text-decoration:none;display:grid;place-items:center;color:var(--muted)}.nav-icon.active{background:#f9e9df;color:var(--accent)}.rail-bottom{margin-top:auto;font-size:10px;writing-mode:vertical-rl;letter-spacing:2px;color:var(--muted)}.main{max-width:1480px;width:100%;padding:0 42px 40px;margin:auto}.topbar{min-height:92px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}.brand{font-size:21px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--accent)}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:500;margin-top:2px}.profile{display:flex;align-items:center;gap:12px}.local{font-size:11px;color:var(--green);display:flex;align-items:center;gap:7px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--lime);font-weight:700;font-size:12px;flex-shrink:0}.profile select{max-width:170px;border:0;background:transparent;font-weight:600;color:var(--ink)}.hero{display:flex;justify-content:space-between;align-items:center;min-height:266px;padding:30px 0;gap:25px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:700;color:var(--green);display:flex;align-items:center;gap:8px}.hero h1{font-size:clamp(32px,3.3vw,49px);line-height:1.1;letter-spacing:-2px;margin:13px 0 15px;font-weight:750}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{max-width:520px;font-size:14px;color:var(--muted)}.hero-tags{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.tag{font-size:10px;padding:4px 9px;border:1px solid var(--line);border-radius:5px;color:var(--muted)}.radar-wrap{display:flex;align-items:center;gap:18px;margin-right:30px}.radar{position:relative;width:186px;height:186px;border-radius:50%;border:1px solid #cbd4c1;background:repeating-radial-gradient(circle,transparent 0,transparent 29px,#dce1d4 30px,transparent 31px),linear-gradient(90deg,transparent 49.7%,#dce1d4 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#dce1d4 50%,transparent 50.3%)}.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 270deg,#b9d39155 350deg,#8aaa5c66 360deg);animation:spin 9s linear infinite}.radar-center{position:absolute;left:calc(50% - 5px);top:calc(50% - 5px);width:10px;height:10px;background:var(--green);border:3px solid var(--bg);border-radius:50%}.blip{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid #f7f6f2;box-shadow:0 0 0 5px #e8623515;animation:pulse 3s infinite}.blip.b1{left:45px;top:46px}.blip.b2{left:127px;top:114px;animation-delay:1s}.blip.b3{left:71px;top:142px;background:var(--green);animation-delay:2s}.radar-caption{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;writing-mode:vertical-rl}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:26px}.metric{border:1px solid var(--line);border-radius:12px;padding:17px 19px;background:#fbfcf8;display:flex;justify-content:space-between;align-items:center}.metric small{font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:26px;font-weight:650;letter-spacing:-1px;margin-top:3px}.metric .symbol{font-size:20px;color:var(--green);background:#edf1e6;border-radius:10px;display:grid;place-items:center;width:40px;height:40px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:25px}.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:var(--shadow)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.section-head h2{font-size:15px;letter-spacing:-.3px}.mini{font-size:10px;color:var(--muted);letter-spacing:.3px}.quest{display:flex;justify-content:space-between;align-items:center;background:#eaf0dc;border:1px solid #dce4ca;border-radius:12px;padding:17px 20px;gap:15px;margin-bottom:20px}.quest-icon{width:39px;height:39px;border:1px solid #cbd8b4;display:grid;place-items:center;border-radius:10px;font-size:21px}.quest-copy{flex:1}.quest-copy h3{font-size:12px;margin-bottom:3px}.quest-copy p{font-size:11px;color:#6b775b}.quest-reward{font-size:10px;color:var(--green);border:1px solid #cbd8b4;padding:5px 9px;border-radius:6px;white-space:nowrap}.submit-panel{margin-bottom:25px}.xp-pill{background:#fbede4;color:#b64d28;border-radius:5px;padding:4px 8px;font-size:10px;font-weight:700}.url-row{display:flex;gap:8px}.input-wrap{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;background:#fafbf8;padding:0 12px;flex:1}.input-wrap span{color:var(--muted)}input,select,textarea{color:var(--ink)}.input-wrap input{border:0;background:transparent;width:100%;outline:none;padding:12px 0;font-size:12px;min-width:0}.btn{background:var(--accent);color:white;border-radius:8px;padding:11px 16px;font-size:12px;font-weight:600;white-space:nowrap}.btn.secondary{background:#f2f4ed;color:var(--ink);border:1px solid var(--line)}.form-grid{display:grid;grid-template-columns:1fr 145px;gap:10px;margin-top:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:10px;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:7px;background:#fcfcfa;padding:9px;font-size:12px;width:100%}.field textarea{resize:vertical}.form-foot{font-size:10px;color:var(--muted);margin-top:12px;display:flex;gap:6px;align-items:center}.feedback{font-size:12px;margin-top:10px;color:#ad4229;min-height:0}.feedback:empty{display:none}.feedback.ok{color:var(--green)}.feed-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.feed-head h2{font-size:17px;letter-spacing:-.5px}.feed-head h2 span{font-size:10px;color:var(--muted);background:#e9ece2;padding:3px 7px;border-radius:20px;vertical-align:middle;margin-left:6px}.feed-tools{display:flex;gap:8px;align-items:center}.feed-tools select{border:1px solid var(--line);border-radius:6px;padding:6px;background:transparent;font-size:10px}.filters{display:flex;gap:7px;margin-bottom:15px;flex-wrap:wrap}.filter{font-size:10px;padding:6px 11px;border-radius:20px;background:transparent;color:var(--muted);border:1px solid var(--line)}.filter.active{color:white;background:var(--ink);border-color:var(--ink)}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;animation:rise .4s both;transition:box-shadow .2s,transform .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #2534240b}.card-art{height:112px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e8eee3;color:#5f7a56}.card-art[data-kind="Cas d'usage"]{background:#f5e9dd;color:#bd8154}.art-lines{position:absolute;inset:0;background:linear-gradient(90deg,transparent 95%,#ffffff60 95%),linear-gradient(transparent 95%,#ffffff60 95%);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent,black)}.art-icon{font-size:45px;transform:rotate(-8deg);font-family:monospace;letter-spacing:-6px;z-index:1}.art-label{position:absolute;bottom:12px;left:15px;font-size:9px;letter-spacing:2px;text-transform:uppercase}.card-number{position:absolute;right:13px;top:11px;font-family:monospace;font-size:10px;opacity:.6}.card-body{padding:16px}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:5px}.category{background:#edf2e6;color:var(--green);font-size:9px;padding:3px 7px;border-radius:4px}.card-date{font-size:9px;color:var(--muted)}.card h3{font-size:14px;line-height:1.45;letter-spacing:-.3px;margin-bottom:7px}.card h3 a{text-decoration:none}.card h3 a:hover{color:var(--accent)}.card p{font-size:11px;color:var(--muted);line-height:1.6;min-height:35px}.source{display:block;color:var(--green);font-size:10px;margin-top:10px;overflow-wrap:anywhere}.card-footer{border-top:1px solid #edf0e8;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:13px;padding-top:12px}.author{display:flex;align-items:center;gap:7px;font-size:10px}.author .avatar{width:24px;height:24px;font-size:9px;background:#e9ece3}.agent-label{color:var(--green);font-size:8px;display:block}.vote{font-size:11px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:white;white-space:nowrap}.vote.selected{color:var(--accent);background:#fcf0e9;border-color:#efb89f}.aside{display:flex;flex-direction:column;gap:18px}.level-panel{background:var(--ink);color:white;border-color:var(--ink);position:relative;overflow:hidden}.level-panel:after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border:1px solid #ffffff12;border-radius:50%;pointer-events:none}.level-panel .mini{color:#bfc8b5}.level-name{font-size:21px;letter-spacing:-.6px;margin:16px 0 5px}.level-name span{color:var(--lime)}.progress-meta{display:flex;justify-content:space-between;font-size:10px;color:#c6cebd;margin:13px 0 7px}.progress{height:7px;background:#ffffff20;border-radius:10px;overflow:hidden}.progress-fill{height:100%;background:var(--lime);border-radius:10px;transition:width .6s}.level-hint{font-size:10px;color:#c6cebd;margin-top:11px}.podium{display:flex;gap:8px;align-items:flex-end;justify-content:center;padding:10px 0 16px;border-bottom:1px solid var(--line)}.podium-person{flex:1;min-width:0;text-align:center}.podium-person .avatar{margin:0 auto 7px;width:39px;height:39px;background:#e9ece3}.podium-person.first .avatar{background:var(--lime);width:45px;height:45px;border:3px solid #f0f5e7}.crown{color:var(--accent);font-size:19px;height:25px}.podium-name{font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.podium-xp{font-size:10px;color:var(--muted);margin:2px 0 8px}.podium-block{height:35px;background:#f1f3ec;border-radius:5px 5px 0 0;padding:7px;font-size:11px;color:var(--muted)}.first .podium-block{height:51px;background:#eaf0dc;color:var(--green)}.third .podium-block{height:28px;padding:4px}.rank-note{font-size:10px;color:var(--muted);margin-top:12px}.badge-list{display:flex;justify-content:space-between;gap:7px}.badge{width:33%;text-align:center;opacity:.45;filter:grayscale(1)}.badge.earned{opacity:1;filter:none}.badge-icon{height:50px;width:46px;margin:auto;display:grid;place-items:center;background:#f2eddf;color:#b78432;clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);font-size:21px}.badge:nth-child(2) .badge-icon{background:#e6ecdd;color:var(--green)}.badge:nth-child(3) .badge-icon{background:#f8e5dc;color:var(--accent)}.badge strong{display:block;font-size:9px;margin-top:7px}.badge small{font-size:8px;color:var(--muted)}.agent-header{display:flex;gap:9px;align-items:center;margin-bottom:10px}.agent-header .avatar{background:#e8ede2}.agent-header strong{font-size:12px}.agent-header small{display:block;font-size:9px;color:var(--muted)}.agent-text{font-size:11px;color:var(--muted);line-height:1.7}.agent-actions{display:flex;gap:8px;margin-top:13px}.agent-actions .btn{font-size:10px;flex:1;padding:9px 7px}.agent-status{font-size:10px;color:var(--muted);margin-top:10px;white-space:pre-line}.footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:15px;font-size:10px;color:var(--muted)}.footer button{font-size:10px;background:transparent;color:var(--muted);text-decoration:underline}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,25px);background:var(--ink);color:white;border-radius:10px;padding:13px 20px;box-shadow:0 8px 30px #0002;opacity:0;pointer-events:none;transition:transform .3s,opacity .3s;z-index:10;max-width:90vw;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}dialog{border:1px solid var(--line);border-radius:15px;background:var(--bg);padding:26px;width:min(550px,92vw);color:var(--ink)}dialog::backdrop{background:#19201bb0;backdrop-filter:blur(4px)}dialog h2{font-size:20px;margin-bottom:12px}dialog p{font-size:12px;color:var(--muted);margin-bottom:15px}dialog textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:8px;padding:12px;font-family:monospace;font-size:11px}dialog .dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}.confetti{position:fixed;top:-15px;width:7px;height:12px;pointer-events:none;z-index:20;animation:fall 1.5s ease-in forwards}.demo-note{font-size:10px;color:var(--muted);margin-bottom:13px}.search{border:1px solid var(--line);border-radius:6px;background:transparent;padding:6px 9px;width:135px;font-size:10px}.live-chip{font-size:8px;border:1px solid #d3ddc8;color:var(--green);border-radius:20px;padding:3px 7px;white-space:nowrap}
+    .radar{overflow:hidden}
+    [data-persona="forge"]{--agent-ink:#ffd3a0;--agent-dark:#42291e;--agent-light:#ffad6d;--agent-pattern:repeating-linear-gradient(135deg,transparent 0 15px,#ffad6d40 16px 17px,transparent 18px 30px)}
+    [data-persona="prisme"]{--agent-ink:#b6f0dc;--agent-dark:#12372f;--agent-light:#6ed4b5;--agent-pattern:repeating-radial-gradient(circle at 74% 52%,transparent 0 15px,#6ed4b547 16px 17px,transparent 18px 29px)}
+    [data-persona="axone"]{--agent-ink:#e3ddff;--agent-dark:#2c2551;--agent-light:#bdadff;--agent-pattern:radial-gradient(circle,#bdadff75 1px,transparent 1.5px) 0 0/14px 14px}
+    .card-art[data-persona],.agent-tile{background:var(--agent-dark);color:var(--agent-ink)}
+    .card-art[data-persona]{justify-content:flex-end;padding:0 12%;isolation:isolate;min-height:110px}
+    .card-art[data-persona] .art-lines{background:var(--agent-pattern);mask-image:linear-gradient(90deg,transparent 15%,#000 85%);transition:transform .4s}
+    .card:hover .card-art[data-persona] .art-lines{transform:translateX(-8px)}
+    .portrait{display:block;width:100%;height:100%;color:var(--agent-ink);filter:drop-shadow(0 3px 4px #0003)}
+    .card-art .portrait{width:72px;height:72px;transform:rotate(-6deg);transition:transform .25s}
+    .card:hover .card-art .portrait{transform:rotate(0) scale(1.09)}
+    .art-persona{position:absolute;left:15px;top:15px;font-size:15px;font-weight:800;letter-spacing:.04em}
+    .art-persona small{display:block;font-size:10px;font-weight:500;letter-spacing:0;color:var(--agent-light)}
+    .card-art[data-persona] .art-label{letter-spacing:.08em}
+    .avatar[data-persona],.podium-person.first .avatar[data-persona]{background:var(--agent-dark);color:var(--agent-ink);border-color:var(--agent-dark)}
+    .agent-roster{display:grid;gap:8px;margin:13px 0}
+    .agent-tile{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border-radius:9px}
+    .agent-tile .portrait{width:42px;height:42px}
+    .agent-tile strong{display:block;font-size:13px}
+    .agent-tile small{display:block;font-size:10px;overflow-wrap:anywhere}
+    .agent-tile .agent-source{margin-top:3px;color:var(--agent-light);font-size:9px}
+    .agent-run{background:var(--agent-ink);color:var(--agent-dark);border-radius:8px;font-size:19px;width:30px;height:32px;padding:0;line-height:1}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 0 9px #e8623505}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes fall{to{transform:translateY(105vh) rotate(600deg);opacity:0}}
+    @media(min-width:1500px){.main{padding:0 60px 40px}.layout{grid-template-columns:minmax(0,1fr) 340px}.card-art{height:135px}}
+    @media(max-width:1100px){.main{padding:0 24px 30px}.layout{grid-template-columns:minmax(0,1fr) 280px;gap:18px}.radar-wrap{margin:0}.hero h1{font-size:36px}.panel{padding:17px}.cards{grid-template-columns:1fr}.card-art{height:95px}.metrics{gap:9px}.metric{padding:13px}.metric .symbol{display:none}}
+    @media(max-width:760px){.shell{grid-template-columns:1fr}.rail{display:none}.main{padding:0 18px 25px}.topbar{min-height:80px}.local{display:none}.profile{gap:5px}.profile select{max-width:110px;font-size:11px}.brand{font-size:18px}.brand small{font-size:8px}.hero{min-height:230px;position:relative}.hero h1{font-size:35px;position:relative;z-index:1}.hero p{max-width:340px}.radar-wrap{position:absolute;right:0;top:30px;opacity:.2;pointer-events:none}.radar{width:155px;height:155px}.radar-caption{display:none}.hero-tags{position:relative}.metrics{grid-template-columns:1fr 1fr;margin-bottom:18px}.metric strong{font-size:23px}.layout{grid-template-columns:1fr}.aside{display:grid;grid-template-columns:1fr 1fr}.panel{padding:17px}.cards{grid-template-columns:1fr 1fr}.card-art{height:95px}.feed-head{flex-wrap:wrap}.feed-tools{width:100%}.search{flex:1}.url-row{flex-wrap:wrap}.url-row .btn{width:100%}.input-wrap{min-width:100%}.footer{flex-wrap:wrap}.quest{padding:14px}.quest-icon{display:none}}
+    @media(max-width:460px){.cards,.aside{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.hero h1{font-size:33px}.hero p{font-size:12px}.card-art{height:110px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.confetti{display:none}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="rail" aria-label="Navigation principale">
+      <a class="logo" href="#" aria-label="Accueil AI Radar Quest">◎</a>
+      <a class="nav-icon active" href="#veille" aria-label="Radar de veille">◈</a>
+      <a class="nav-icon" href="#soumettre" aria-label="Soumettre une découverte">＋</a>
+      <a class="nav-icon" href="#classement" aria-label="Classement">♜</a>
+      <a class="nav-icon" href="#badges" aria-label="Badges">✧</a>
+      <span class="rail-bottom">EXPLORE · SHARE · LEVEL UP</span>
+    </nav>
+    <main class="main">
+      <header class="topbar">
+        <div class="brand">AI Radar <span>Quest.</span><small>INDUSTRY INTELLIGENCE, TOGETHER.</small></div>
+        <div class="profile"><span class="local"><span class="dot"></span> Espace local actif</span><div class="avatar" id="profile-avatar">VO</div><select id="profile" aria-label="Contributeur actif"></select><button class="nav-icon" id="add-profile" aria-label="Ajouter un contributeur" style="font-size:18px;width:28px">＋</button></div>
+      </header>
+      <section class="hero">
+        <div><div class="eyebrow"><span class="dot"></span> Votre prochaine idée commence ici</div><h1>Captez le signal.<br><em>Faites avancer l'industrie.</em></h1><p>Les meilleures découvertes IA ne restent pas dans un onglet.<br>Partagez, explorez et transformez la veille en aventure collective.</p><div class="hero-tags"><span class="tag">↗ Intelligence artificielle</span><span class="tag">⌘ Métiers & industrie</span><span class="tag">✧ Veille collaborative</span></div></div>
+        <div class="radar-wrap" aria-hidden="true"><div class="radar"><div class="sweep"></div><div class="radar-center"></div><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i></div><span class="radar-caption">Scanning for the next big idea</span></div>
+      </section>
+      <section class="metrics" aria-label="Statistiques de la communauté">
+        <div class="metric"><div><small>Découvertes au radar</small><strong id="stat-cards">0</strong></div><span class="symbol">◎</span></div>
+        <div class="metric"><div><small>Contributeurs actifs</small><strong id="stat-people">0</strong></div><span class="symbol">♧</span></div>
+        <div class="metric"><div><small>Votes de la communauté</small><strong id="stat-votes">0</strong></div><span class="symbol">↗</span></div>
+        <div class="metric"><div><small>XP collectifs</small><strong id="stat-xp">0</strong></div><span class="symbol">✧</span></div>
+      </section>
+      <div class="layout">
+        <div>
+          <div class="quest"><span class="quest-icon">⚑</span><div class="quest-copy"><h3>Votre quête : éclairez un métier de l'industrie</h3><p id="quest-text">Partagez votre premier cas d'usage concret et débloquez le badge Éclaireur.</p></div><span class="quest-reward">+10 XP / découverte</span></div>
+          <section class="panel submit-panel" id="soumettre">
+            <div class="section-head"><h2>＋ Une découverte à partager ?</h2><span class="xp-pill">+10 XP</span></div>
+            <form id="submission">
+              <div class="url-row"><div class="input-wrap"><span aria-hidden="true">↗</span><input id="url" type="url" placeholder="Collez le lien d'une actu ou d'un cas d'usage IA…" aria-label="Lien de la découverte" required maxlength="2048"></div><button class="btn" type="submit">Ajouter au radar ↗</button></div>
+              <div class="form-grid"><div class="field"><label for="title">Titre · suggéré automatiquement à partir du lien</label><input id="title" placeholder="Un titre clair pour votre équipe" maxlength="160"></div><div class="field"><label for="kind">Type de découverte</label><select id="kind"><option>Actualité</option><option>Cas d'usage</option></select></div></div>
+              <div class="form-grid"><div class="field"><label for="summary">L'intérêt pour nos métiers (facultatif)</label><input id="summary" maxlength="500" placeholder="Maintenance, qualité, production… quel impact ?"></div><div class="field"><label for="topic">Métier / thème</label><select id="topic"><option>Industrie</option><option>Production</option><option>Maintenance</option><option>Qualité</option><option>Supply chain</option><option>Robotique</option><option>Énergie</option></select></div></div>
+              <div class="form-foot">◇ Liens uniques · 10 XP par soumission · 5 XP par vote reçu</div><p class="feedback" id="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section id="veille">
+            <div class="feed-head"><h2>Le radar de la practice <span id="feed-count">0</span></h2><div class="feed-tools"><input class="search" id="search" placeholder="Rechercher…" aria-label="Rechercher une découverte"><select id="sort" aria-label="Trier les découvertes"><option value="recent">Les plus récentes</option><option value="popular">Les plus votées</option></select></div></div>
+            <div class="filters" role="group" aria-label="Filtrer par type"><button class="filter active" data-filter="Tous" aria-pressed="true">Toutes les découvertes</button><button class="filter" data-filter="Actualité" aria-pressed="false">↗ Actualités</button><button class="filter" data-filter="Cas d'usage" aria-pressed="false">⌘ Cas d'usage</button></div>
+            <p class="demo-note">Au départ : 4 ressources de référence, sans votes fictifs. Ce ne sont pas des actualités datées.</p>
+            <div class="cards" id="cards"></div>
+          </section>
+        </div>
+        <aside class="aside">
+          <section class="panel level-panel"><div class="section-head"><h2>Votre aventure</h2><span class="mini" id="level-label">NIVEAU 01</span></div><h3 class="level-name" id="level-name">Éclaireur <span>en devenir.</span></h3><div class="progress-meta"><span id="xp-current">0 XP</span><span id="xp-target">100 XP · niveau suivant</span></div><div class="progress" id="xp-progress" role="progressbar" aria-label="Progression vers le niveau suivant" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="xp-fill"></div></div><p class="level-hint" id="level-hint">Chaque signal partagé vous fait progresser.</p></section>
+          <section class="panel" id="classement"><div class="section-head"><h2>Les éclaireurs du radar</h2><span class="live-chip">● EN DIRECT</span></div><div class="podium" id="podium"></div><p class="rank-note">Top 3 local · humains et agents · mis à jour à chaque contribution et vote.</p></section>
+          <section class="panel" id="badges"><div class="section-head"><h2>Vos badges</h2><span class="mini" id="badge-count">0 / 3</span></div><div class="badge-list" id="badge-list"></div></section>
+          <section class="panel"><div class="agent-header"><div class="avatar" aria-hidden="true">⌘</div><div><strong>Votre équipe d'agents</strong><small>Trois spécialistes du radar</small></div></div><p class="agent-text">Lancez un agent ou toute l'équipe. Chacun remonte jusqu'à 3 actus ou versions logicielles dans sa spécialité.</p><div class="agent-roster" id="agent-roster"></div><div class="agent-actions"><button class="btn secondary" id="scan">◎ Scanner l'équipe</button><button class="btn secondary" id="open-import">↓ Importer JSON</button></div><p class="agent-status" id="agent-status" role="status">Sélection automatique, à valider. Si un flux est bloqué ou n’a pas de résultat, l’agent consulte les versions d’un projet open source.</p></section>
+        </aside>
+      </div>
+      <footer class="footer"><span>AI Radar Quest · De la curiosité à l'impact.</span><span>Stockage navigateur · synchronisation entre onglets · pas de serveur partagé</span><button id="export">Exporter les données</button></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="profile-dialog"><h2>Un nouvel éclaireur</h2><p>Un profil local, humain ou agent. Les profils ne constituent pas une authentification.</p><form id="profile-form"><div class="field"><label for="new-name">Nom du contributeur</label><input id="new-name" required maxlength="40" placeholder="Ex. Camille ou Agent maintenance"></div><div class="field" style="margin-top:12px"><label for="new-type">Type de profil</label><select id="new-type"><option value="human">Humain</option><option value="agent">Agent</option></select></div><p class="feedback" id="profile-error" role="status"></p><div class="dialog-actions"><button class="btn secondary" type="button" data-close="profile-dialog">Annuler</button><button class="btn">Créer le profil</button></div></form></dialog>
+  <dialog id="import-dialog"><h2>Connectez vos agents au radar</h2><p>Collez un tableau JSON de résultats sourcés. Chaque entrée doit contenir <b>url</b>, <b>title</b> et <b>author</b>. Facultatifs : summary, kind (« Actualité » ou « Cas d'usage »), topic. Import atomique : les liens déjà présents sont ignorés, les entrées invalides bloquent l'import. Les sources importées ne sont pas automatiquement vérifiées.</p><form id="import-form"><textarea id="import-json" aria-label="Résultats JSON des agents" required placeholder='[{"url":"https://exemple.fr/article","title":"IA pour la maintenance","author":"Agent industrie","kind":"Cas d’usage","topic":"Maintenance","summary":"Résultat à examiner par la practice."}]'></textarea><p class="feedback" id="import-error" role="status"></p><div class="dialog-actions"><button class="btn secondary" type="button" data-close="import-dialog">Annuler</button><button class="btn">Importer les découvertes</button></div></form></dialog>
+  <script>
+    "use strict";
+    const KEY = "ai-radar-quest-v1", ACTIVE_KEY = "ai-radar-active-v1";
+    const $ = id => document.getElementById(id);
+    const topics = ["Industrie","Production","Maintenance","Qualité","Supply chain","Robotique","Énergie"];
+    const nvidia={name:"NVIDIA",url:"https://blogs.nvidia.com/feed/"};
+    const huggingFace={name:"Hugging Face",url:"https://huggingface.co/blog/feed.xml"};
+    const agents=[
+      {id:"forge",name:"Forge",role:"Robotique & simulation",mission:"Je piste les cobots, la simulation et les jumeaux numériques.",topic:"Robotique",
+        feed:nvidia,project:"isaac-sim/IsaacLab",match:/\b(robot\w*|cobots?|sim[- ]to[- ]real|digital twins?|physical ai|isaac)\b/i,
+        face:'<path d="M20 24 11 31v21l9 6m32-34 9 7v21l-9 6M36 21V10m-5 0h10"/><path fill="currentColor" d="M20 25h32l5 8v17l-7 9H22l-7-9V33z"/><path fill="var(--agent-dark)" stroke="none" d="M22 35h28v12H22z"/><path stroke="var(--agent-light)" d="M27 41h4m10 0h4"/><path stroke="var(--agent-dark)" d="M31 53h10"/>'},
+      {id:"prisme",name:"Prisme",role:"Inspection & qualité",mission:"Je repère les défauts, les anomalies et les signaux de maintenance.",topic:"Qualité",
+        feed:nvidia,project:"open-edge-platform/anomalib",match:/\b(visual inspection|quality (?:control|inspection)|defect detection|anomaly detection|predictive maintenance|machine vision|industrial inspection)\b/i,
+        face:'<path d="M36 8 64 36 36 64 8 36zM36 16v8m0 24v8M16 36h8m24 0h8"/><path fill="currentColor" d="M36 23c7 0 14 5 19 13-5 8-12 13-19 13s-14-5-19-13c5-8 12-13 19-13z"/><circle fill="var(--agent-dark)" stroke="none" cx="36" cy="36" r="7"/><circle fill="var(--agent-light)" stroke="none" cx="38" cy="34" r="2"/>'},
+      {id:"axone",name:"Axone",role:"Modèles IA ouverts",mission:"Je déniche les modèles et outils ouverts à essayer en atelier.",topic:"Industrie",
+        feed:huggingFace,project:"huggingface/transformers",match:/\b(model\w*|transformers?|open.weights|open.source|fine.tun\w*|inference)\b/i,
+        scope:/\b(industr\w*|manufactur\w*|factor(?:y|ies)|robot\w*|inspection|edge devices?|on-device|supply chain)\b/i,
+        face:'<path d="M36 12v8m-19 4-6-5m44 5 6-5m-6 28 6 5m-44-5-6 5m25 0v8"/><circle cx="36" cy="10" r="3" fill="currentColor"/><circle cx="36" cy="62" r="3" fill="currentColor"/><rect x="18" y="21" width="36" height="31" rx="13" fill="currentColor"/><path stroke="var(--agent-dark)" d="M26 36q3-5 6 0m8 0q3-5 6 0m-15 7q5 4 10 0"/>'}
+    ];
+    const referencePersonas={r1:"forge",r2:"forge",r3:"axone",r4:"prisme"};
+    const badgeDefs = [
+      {name:"Éclaireur",icon:"◎",hint:"1 soumission",test:p=>p.submissions>=1},
+      {name:"Explorateur",icon:"⌘",hint:"5 soumissions",test:p=>p.submissions>=5},
+      {name:"Influenceur",icon:"✧",hint:"10 votes reçus",test:p=>p.votes>=10}
+    ];
+    const seed = () => ({
+      version:1,
+      users:[{id:"you",name:"Vous",type:"human"},{id:"reference",name:"Radar · références",type:"agent"}],
+      cards:[
+        {id:"r1",url:"https://www.nvidia.com/en-us/industries/manufacturing/",title:"L'IA industrielle, de la simulation à l'usine",summary:"Une porte d'entrée vers les jumeaux numériques, la robotique et l'optimisation de la production.",kind:"Cas d'usage",topic:"Production",author:"reference",reference:true},
+        {id:"r2",url:"https://www.siemens.com/global/en/products/automation/topic-areas/industrial-ai.html",title:"Industrial AI : rapprocher l'intelligence du terrain",summary:"Explorer les usages de l'IA dans l'automatisation et les opérations industrielles.",kind:"Cas d'usage",topic:"Industrie",author:"reference",reference:true},
+        {id:"r3",url:"https://huggingface.co/blog",title:"L'écosystème open source IA à garder au radar",summary:"Modèles, méthodes et retours d'expérience : une source technique pour nourrir la veille de la practice.",kind:"Actualité",topic:"Industrie",author:"reference",reference:true},
+        {id:"r4",url:"https://www.nist.gov/itl/ai-risk-management-framework",title:"IA de confiance : un cadre pour passer à l'action",summary:"Le référentiel NIST pour structurer les risques et la gouvernance des cas d'usage IA.",kind:"Cas d'usage",topic:"Qualité",author:"reference",reference:true}
+      ].map(c=>({...c,created:0,voters:[]}))
+    });
+    function canonical(raw) {
+      const u = new URL(raw.trim());
+      if(!["http:","https:"].includes(u.protocol)||u.username||u.password) throw new Error("Utilisez un lien HTTP(S) valide, sans identifiants.");
+      u.hash = "";
+      for(const key of [...u.searchParams.keys()]) if(/^(utm_.+|fbclid|gclid|mc_cid|mc_eid)$/i.test(key)) u.searchParams.delete(key);
+      u.searchParams.sort();
+      u.pathname = u.pathname.replace(/\/+$/,"") || "/";
+      return u.href;
+    }
+    function duplicateKey(raw) { const u=new URL(canonical(raw)); return u.host.replace(/^www\./,"")+u.pathname+u.search; }
+    function validateState(data) {
+      if(!data||data.version!==1||!Array.isArray(data.users)||!data.users.length||!Array.isArray(data.cards)) throw new Error("Sauvegarde locale non reconnue.");
+      const ids = new Set(), links = new Set(), cards = new Set();
+      for(const u of data.users) {
+        if(typeof u.id!=="string"||!u.id||ids.has(u.id)||typeof u.name!=="string"||!u.name.trim()||u.name.length>40||!["human","agent"].includes(u.type)) throw new Error("Profil sauvegardé invalide.");
+        ids.add(u.id);
+      }
+      for(const c of data.cards) {
+        if(typeof c.url!=="string"||typeof c.title!=="string"||!c.title.trim()||c.title.length>160||typeof c.summary!=="string"||c.summary.length>500||!["Actualité","Cas d'usage"].includes(c.kind)||!topics.includes(c.topic)||typeof c.id!=="string"||cards.has(c.id)||!ids.has(c.author)||!Number.isFinite(c.created)||!Array.isArray(c.voters)||new Set(c.voters).size!==c.voters.length||c.voters.some(id=>!ids.has(id)||id===c.author)||typeof c.reference!=="boolean") throw new Error("Découverte sauvegardée invalide.");
+        const link=duplicateKey(c.url); if(links.has(link)) throw new Error("Doublon dans la sauvegarde.");
+        links.add(link); cards.add(c.id);
+      }
+      return data;
+    }
+    let state, storageError="";
+    try { const raw=localStorage.getItem(KEY); state=raw?validateState(JSON.parse(raw)):seed(); if(!raw)localStorage.setItem(KEY,JSON.stringify(state)); }
+    catch(error) { state=seed(); storageError="Sauvegarde indisponible ou invalide : "+error.message+". Les modifications ne seront pas enregistrées tant que ce problème persiste. Exportez vos données."; }
+    let active="you";
+    try { active=sessionStorage.getItem(ACTIVE_KEY)||localStorage.getItem(ACTIVE_KEY)||"you"; } catch(error) { storageError ||= "Le navigateur bloque le stockage : "+error.message; }
+    if(!state.users.some(u=>u.id===active)) active=state.users[0].id;
+    let filter="Tous", toastTimer, suggestedTitle="";
+    const esc = value => String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const initials = name => name.split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();
+    const personaForUser = user => user?.type==="agent" ? agents.find(agent=>agent.name.toLowerCase()===user.name.toLowerCase()) : undefined;
+    const personaForCard = (card,user) => card.reference ? agents.find(agent=>agent.id===referencePersonas[card.id]) : personaForUser(user);
+    const portrait = agent => `<svg class="portrait" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${agent.face}</svg>`;
+    function avatar(user,id="") {
+      const agent=personaForUser(user);
+      return `<span class="avatar"${id?` id="${esc(id)}"`:""}${agent?` data-persona="${agent.id}"`:""} aria-hidden="true">${agent?portrait(agent):user?esc(initials(user.name)):"—"}</span>`;
+    }
+    const number = n => new Intl.NumberFormat("fr-FR").format(n);
+    const uuid = () => crypto.randomUUID();
+    function stats(id) {
+      const own=state.cards.filter(c=>c.author===id), submissions=own.filter(c=>!c.reference).length, votes=own.reduce((n,c)=>n+c.voters.length,0);
+      return {submissions,votes,xp:submissions*10+votes*5};
+    }
+    function toast(text) { $("toast").textContent=text; $("toast").classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$("toast").classList.remove("show"),4500); }
+    function celebrate() {
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      for(let i=0;i<25;i++){const el=document.createElement("i");el.className="confetti";el.style.left=(15+Math.random()*70)+"vw";el.style.background=["#e86235","#b6d28b","#457451"][i%3];el.style.animationDelay=Math.random()*.3+"s";document.body.append(el);setTimeout(()=>el.remove(),1900);}
+    }
+    function commit(next) {
+      validateState(next);
+      if(storageError) throw new Error(storageError);
+      const saved=localStorage.getItem(KEY);
+      if(saved!==JSON.stringify(state)){
+        if(!saved)throw new Error("La sauvegarde a été supprimée. Exportez vos données avant de recharger.");
+        state=validateState(JSON.parse(saved));render();
+        throw new Error("Le radar a changé dans un autre onglet. Il vient d'être actualisé ; recommencez votre action.");
+      }
+      localStorage.setItem(KEY,JSON.stringify(next));
+      state=next; render();
+    }
+    function selectProfile(id) {
+      active=id;render();
+      try{sessionStorage.setItem(ACTIVE_KEY,active);localStorage.setItem(ACTIVE_KEY,active);}
+      catch(error){toast("Profil changé, mais sélection non sauvegardée : "+error.message);}
+    }
+    function render() {
+      $("profile").innerHTML=state.users.map(u=>`<option value="${esc(u.id)}">${esc(u.name)}${u.type==="agent"?" · agent":""}</option>`).join("");
+      $("profile").value=active; $("profile-avatar").outerHTML=avatar(state.users.find(u=>u.id===active),"profile-avatar");
+      const s=stats(active), level=Math.floor(s.xp/100)+1, progress=s.xp%100;
+      $("stat-cards").textContent=number(state.cards.length);$("stat-people").textContent=number(state.users.filter(u=>stats(u.id).submissions>0||state.cards.some(c=>c.voters.includes(u.id))).length);
+      $("stat-votes").textContent=number(state.cards.reduce((n,c)=>n+c.voters.length,0));$("stat-xp").textContent=number(state.users.reduce((n,u)=>n+stats(u.id).xp,0));
+      $("level-label").textContent="NIVEAU "+String(level).padStart(2,"0");
+      $("level-name").innerHTML=(level===1?"Éclaireur <span>en devenir.</span>":level===2?"Explorateur <span>du possible.</span>":"Pionnier <span>de l'industrie.</span>");
+      $("xp-current").textContent=number(s.xp)+" XP";$("xp-target").textContent=number(level*100)+" XP · niveau suivant";$("xp-fill").style.width=progress+"%";$("xp-progress").setAttribute("aria-valuenow",progress);
+      $("level-hint").textContent=`Encore ${100-progress} XP pour franchir le niveau suivant.`;
+      $("badge-count").textContent=badgeDefs.filter(b=>b.test(s)).length+" / 3";
+      $("badge-list").innerHTML=badgeDefs.map(b=>`<div class="badge ${b.test(s)?"earned":""}" title="${esc(b.name)} : ${b.hint} · ${b.test(s)?"débloqué":"verrouillé"}"><div class="badge-icon" aria-hidden="true">${b.icon}</div><strong>${b.name}${b.test(s)?" ✓":""}</strong><small>${b.hint}</small></div>`).join("");
+      $("quest-text").textContent=s.submissions===0?"Partagez votre premier cas d'usage concret et débloquez le badge Éclaireur.":s.submissions<5?`${s.submissions} / 5 découvertes partagées. Continuez vers le badge Explorateur !`:"Badge Explorateur débloqué. Inspirez la practice pour recevoir 10 votes !";
+      const ranked=state.users.map(u=>({...u,...stats(u.id)})).sort((a,b)=>b.xp-a.xp||a.name.localeCompare(b.name,"fr")).slice(0,3);
+      $("podium").innerHTML=[1,0,2].map(index=>{const u=ranked[index];return `<div class="podium-person ${index===0?"first":index===2?"third":""}">${index===0?'<div class="crown" aria-hidden="true">♛</div>':""}${avatar(u)}<div class="podium-name">${u?esc(u.name):"Place libre"}</div><div class="podium-xp">${u?number(u.xp)+" XP":"À vous de jouer"}</div><div class="podium-block">${index+1}</div></div>`}).join("");
+      renderCards();
+    }
+    function renderCards() {
+      const query=$("search").value.toLocaleLowerCase("fr"), sort=$("sort").value;
+      const cards=state.cards.map(card=>{const user=state.users.find(u=>u.id===card.author);return {card,user,agent:personaForCard(card,user)};})
+        .filter(({card:c,user,agent})=>(filter==="Tous"||c.kind===filter)&&[c.title,c.summary,c.topic,new URL(c.url).hostname,user.name,agent?.name,agent?.role].join(" ").toLocaleLowerCase("fr").includes(query))
+        .sort(({card:a},{card:b})=>sort==="popular"?b.voters.length-a.voters.length||b.created-a.created:b.created-a.created);
+      $("feed-count").textContent=cards.length;
+      $("cards").innerHTML=cards.length?cards.map(({card:c,user,agent},i)=>{
+        const selected=c.voters.includes(active);
+        const art=agent?`<span class="art-persona">${agent.name}<small>${agent.role}</small></span>${portrait(agent)}`
+          :`<span class="art-icon">${c.topic==="Production"?"▥ ◇":c.topic==="Qualité"?"◈ ✓":c.kind==="Actualité"?"⌘ ◎":"⌁ ◇"}</span>`;
+        const credit=c.reference&&agent?`<small class="agent-label">THÈME DE ${agent.name.toUpperCase()}</small>`:user.type==="agent"?'<small class="agent-label">AGENT · À VALIDER</small>':"";
+        return `<article class="card"><div class="card-art" data-kind="${esc(c.kind)}"${agent?` data-persona="${agent.id}"`:""} aria-hidden="true"><div class="art-lines"></div>${art}<span class="art-label">${esc(c.topic)} / ${esc(c.kind)}</span><span class="card-number">SIGNAL ${String(i+1).padStart(3,"0")}</span></div><div class="card-body"><div class="card-top"><span class="category">${esc(c.kind)}</span><span class="card-date">${c.reference?"Référence":new Intl.DateTimeFormat("fr",{day:"numeric",month:"short"}).format(c.created)}</span></div><h3><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)} ↗</a></h3><p>${esc(c.summary||"Découverte partagée avec la practice. Consultez la source pour examiner son intérêt métier.")}</p><span class="source">↗ ${esc(new URL(c.url).hostname.replace(/^www\./,""))}</span><div class="card-footer"><div class="author">${avatar(user)}<span>${esc(user.name)}${credit}</span></div><button class="vote ${selected?"selected":""}" data-vote="${esc(c.id)}" aria-pressed="${selected}" aria-label="${selected?"Retirer le vote":"Voter"} pour ${esc(c.title)}">↑ ${c.voters.length}</button></div></div></article>`;
+      }).join(""):'<div class="empty">Aucun signal ici pour le moment. Partagez la première découverte !</div>';
+    }
+    function prepareEntry(input) {
+      if(!input||typeof input!=="object"||typeof input.url!=="string"||typeof input.title!=="string"||!input.title.trim()||input.title.length>160||typeof input.author!=="string"||!input.author.trim()||input.author.length>40) throw new Error("Chaque entrée exige un lien, un titre (160 caractères max.) et un auteur (40 caractères max.).");
+      if(input.summary!==undefined&&(typeof input.summary!=="string"||input.summary.length>500)) throw new Error("Résumé invalide (500 caractères max.).");
+      if(input.kind!==undefined&&!["Actualité","Cas d'usage"].includes(input.kind)) throw new Error("Type invalide : utilisez « Actualité » ou « Cas d'usage ».");
+      if(input.topic!==undefined&&!topics.includes(input.topic)) throw new Error("Thème inconnu : "+input.topic);
+      return {...input,url:canonical(input.url),title:input.title.trim(),author:input.author.trim(),summary:input.summary||"",kind:input.kind||"Actualité",topic:input.topic||"Industrie"};
+    }
+    function importEntries(inputs) {
+      if(!Array.isArray(inputs)||inputs.length>100) throw new Error("Un tableau JSON de 100 découvertes maximum est attendu.");
+      const entries=inputs.map(prepareEntry), next=structuredClone(state), seen=new Set(next.cards.map(c=>duplicateKey(c.url)));
+      let added=0, skipped=0;
+      for(const entry of entries) {
+        const key=duplicateKey(entry.url);if(seen.has(key)){skipped++;continue;} seen.add(key);
+        let user=next.users.find(u=>u.name.toLocaleLowerCase("fr")===entry.author.toLocaleLowerCase("fr")&&u.type==="agent");
+        if(!user){user={id:uuid(),name:entry.author,type:"agent"};next.users.push(user);}
+        next.cards.push({id:uuid(),url:entry.url,title:entry.title,summary:entry.summary,kind:entry.kind,topic:entry.topic,author:user.id,created:Date.now(),voters:[],reference:false});added++;
+      }
+      if(added)commit(next);return {added,skipped};
+    }
+    function suggestTitle(raw) {
+      const u=new URL(canonical(raw)), slug=u.pathname.split("/").filter(Boolean).pop();
+      let title=slug?decodeURIComponent(slug).replace(/\.(html?|aspx|php)$/i,"").replace(/[-_]+/g," "):"Découverte sur "+u.hostname.replace(/^www\./,"");
+      title=title.replace(/^\d+\s*/,"").trim()||"Découverte sur "+u.hostname;
+      return (title[0].toUpperCase()+title.slice(1)).slice(0,160);
+    }
+    $("url").addEventListener("input",()=>{
+      $("form-feedback").textContent="";
+      try {
+        const text=suggestTitle($("url").value);
+        if(!$("title").value||$("title").value===suggestedTitle){$("title").value=text;suggestedTitle=text;}
+        if(state.cards.some(c=>duplicateKey(c.url)===duplicateKey($("url").value))) $("form-feedback").textContent="Ce lien est déjà au radar, même sans ses paramètres de suivi.";
+      } catch(error) { suggestedTitle=""; }
+    });
+    $("submission").addEventListener("submit",event=>{
+      event.preventDefault();const feedback=$("form-feedback");feedback.classList.remove("ok");
+      try {
+        const url=canonical($("url").value);if(state.cards.some(c=>duplicateKey(c.url)===duplicateKey(url)))throw new Error("Doublon bloqué : cette découverte est déjà au radar.");
+        const title=$("title").value.trim()||suggestTitle(url), before=stats(active), next=structuredClone(state);
+        next.cards.push({id:uuid(),url,title,summary:$("summary").value.trim(),kind:$("kind").value,topic:$("topic").value,author:active,created:Date.now(),voters:[],reference:false});
+        commit(next);$("submission").reset();suggestedTitle="";feedback.classList.add("ok");feedback.textContent="Découverte ajoutée au radar. +10 XP !";
+        const badges=badgeDefs.filter(b=>!b.test(before)&&b.test(stats(active)));toast(badges.length?"+10 XP · Badge "+badges.map(b=>b.name).join(", ")+" débloqué !":"+10 XP · Votre signal est au radar !");celebrate();
+      } catch(error) { feedback.textContent=error.message; }
+    });
+    $("cards").addEventListener("click",event=>{
+      const button=event.target.closest("[data-vote]");if(!button)return;
+      try {
+        const next=structuredClone(state), c=next.cards.find(c=>c.id===button.dataset.vote);
+        if(c.author===active)throw new Error("Vous ne pouvez pas voter pour votre propre découverte.");
+        const before=stats(c.author), index=c.voters.indexOf(active);
+        if(index<0)c.voters.push(active);else c.voters.splice(index,1);
+        commit(next);
+        const unlocked=badgeDefs.filter(b=>!b.test(before)&&b.test(stats(c.author)));
+        toast(index<0?`Vote enregistré · +5 XP pour ${state.users.find(u=>u.id===c.author).name}${unlocked.length?" · badge Influenceur débloqué !":""}`:"Vote retiré · les 5 XP ont été retirés.");
+      } catch(error) { toast(error.message); }
+    });
+    document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+      filter=button.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>{b.classList.toggle("active",b===button);b.setAttribute("aria-pressed",b===button)});renderCards();
+    }));
+    $("search").addEventListener("input",renderCards);$("sort").addEventListener("change",renderCards);
+    $("profile").addEventListener("change",()=>selectProfile($("profile").value));
+    $("add-profile").addEventListener("click",()=>$("profile-dialog").showModal());
+    document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
+    $("profile-form").addEventListener("submit",event=>{
+      event.preventDefault();try{
+        const name=$("new-name").value.trim();if(!name)throw new Error("Indiquez un nom.");
+        if(state.users.some(u=>u.name.toLocaleLowerCase("fr")===name.toLocaleLowerCase("fr")))throw new Error("Ce nom de contributeur existe déjà.");
+        const next=structuredClone(state), user={id:uuid(),name,type:$("new-type").value};next.users.push(user);commit(next);selectProfile(user.id);
+        $("profile-dialog").close();$("profile-form").reset();$("profile-error").textContent="";toast("Bienvenue "+name+" · votre quête commence !");
+      }catch(error){$("profile-error").textContent=error.message;}
+    });
+    $("open-import").addEventListener("click",()=>$("import-dialog").showModal());
+    $("import-form").addEventListener("submit",event=>{
+      event.preventDefault();try{const result=importEntries(JSON.parse($("import-json").value));$("import-dialog").close();$("import-form").reset();$("import-error").textContent="";toast(`${result.added} découverte(s) importée(s) · ${result.skipped} doublon(s) ignoré(s).`);if(result.added)celebrate();}
+      catch(error){$("import-error").textContent=error.message;}
+    });
+    $("agent-roster").innerHTML=agents.map(agent=>`<div class="agent-tile" data-persona="${agent.id}">${portrait(agent)}<div><strong>${agent.name}</strong><small>${agent.mission}</small><small class="agent-source">${agent.feed.name} · ${agent.project.split("/")[1]}</small></div><button class="agent-run" data-scan-agent="${agent.id}" aria-label="Lancer ${agent.name} : ${agent.role}" title="Lancer ${agent.name}">↗</button></div>`).join("");
+    const scanError=error=>error instanceof TypeError?"accès réseau ou CORS bloqué":error.message;
+    async function fetchSource(url) {
+      const response=await fetch(url,{signal:AbortSignal.timeout(10000),credentials:"omit"});
+      if(!response.ok)throw new Error("HTTP "+response.status+" ("+new URL(url).hostname+")");
+      return response;
+    }
+    async function readFeed(feed) {
+      const response=await fetchSource(feed.url);
+      const doc=new DOMParser().parseFromString(await response.text(),"application/xml");
+      if(doc.querySelector("parsererror"))throw new Error("flux XML invalide");
+      const items=[...doc.querySelectorAll("item, entry")];
+      if(!items.length)throw new Error("aucune entrée RSS/Atom reconnue");
+      const template=document.createElement("template");
+      return items.flatMap(item=>{
+        const link=item.querySelector('link[rel="alternate"]')||item.querySelector("link");
+        const url=link?.getAttribute("href")||link?.textContent;
+        const title=item.querySelector("title")?.textContent.trim();
+        if(!url?.trim()||!title||!URL.canParse(url,feed.url))return [];
+        const absolute=new URL(url,feed.url);
+        if(!["https:","http:"].includes(absolute.protocol)||absolute.username||absolute.password)return [];
+        template.innerHTML=item.querySelector("description, summary")?.textContent||"";
+        const summary=template.content.textContent.trim().replace(/\s+/g," ");
+        return [{url:absolute.href,title,summary}];
+      });
+    }
+    function feedOwner(item,feed) {
+      const text=`${item.title} ${item.summary}`;
+      const matches=agents.filter(agent=>agent.feed===feed&&agent.match.test(text)&&(!agent.scope||agent.scope.test(text)));
+      return matches.find(agent=>agent.match.test(item.title))||matches[0];
+    }
+    async function readReleases(agent) {
+      const response=await fetchSource(`https://api.github.com/repos/${agent.project}/releases?per_page=6`);
+      const releases=await response.json();
+      if(!Array.isArray(releases))throw new Error("réponse GitHub non reconnue");
+      return releases.filter(release=>!release.draft&&!release.prerelease&&release.html_url&&release.tag_name).map(release=>({
+        url:release.html_url,title:`${agent.project.split("/")[1]} · ${release.name||release.tag_name}`,
+        summary:`Version publiée par le projet ${agent.project}. Consultez les notes de version pour évaluer son intérêt pour la practice.`
+      }));
+    }
+    async function sourceAgent(agent,feedRequests) {
+      let note;
+      try {
+        const items=await feedRequests.get(agent.feed);
+        const matches=items.filter(item=>feedOwner(item,agent.feed)===agent);
+        if(matches.length)return {items:matches,source:agent.feed.name};
+        note=`${agent.feed.name} : pas de signal dans cette spécialité`;
+      }catch(error){note=`${agent.feed.name} : ${scanError(error)}`;}
+      try{return {items:await readReleases(agent),source:`GitHub · ${agent.project.split("/")[1]}`,note};}
+      catch(error){return {error:`${note} ; GitHub : ${scanError(error)}. Import JSON disponible.`};}
+    }
+    async function scanAgents(selection) {
+      const controls=[$("scan"),...$("agent-roster").querySelectorAll("[data-scan-agent]")];
+      controls.forEach(button=>button.disabled=true);
+      $("agent-status").textContent=`En mission : ${selection.map(agent=>agent.name).join(", ")}…`;
+      try {
+        const feeds=new Map([...new Set(selection.map(agent=>agent.feed))].map(feed=>[feed,readFeed(feed)]));
+        const sourced=await Promise.all(selection.map(agent=>sourceAgent(agent,feeds)));
+        const reports=sourced.map((result,index)=>{
+          const agent=selection[index];
+          if(result.error)return `${agent.name} — ${result.error}`;
+          try{
+            const entries=result.items.slice(0,3).map(item=>({
+              url:item.url,title:item.title.slice(0,160),summary:item.summary.slice(0,500),author:agent.name,kind:"Actualité",topic:agent.topic
+            }));
+            const {added,skipped}=importEntries(entries);
+            return `${agent.name} — ${result.source} : ${added} ajout(s), ${skipped} doublon(s).${result.note?` ${result.note}.`:""}`;
+          }catch(error){return `${agent.name} — import impossible : ${error.message}`;}
+        });
+        $("agent-status").textContent=reports.join("\n");toast("Mission terminée. Consultez le bilan des agents.");
+      }finally{controls.forEach(button=>button.disabled=false);}
+    }
+    $("scan").addEventListener("click",()=>scanAgents(agents));
+    $("agent-roster").addEventListener("click",event=>{
+      const button=event.target.closest("[data-scan-agent]");
+      if(button)scanAgents(agents.filter(agent=>agent.id===button.dataset.scanAgent));
+    });
+    $("export").addEventListener("click",()=>{
+      const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}), url=URL.createObjectURL(blob), a=document.createElement("a");
+      a.href=url;a.download="ai-radar-quest.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Données exportées.");
+    });
+    addEventListener("storage",event=>{
+      if(event.key!==KEY)return;
+      try{if(!event.newValue)throw new Error("Sauvegarde supprimée dans un autre onglet.");state=validateState(JSON.parse(event.newValue));storageError="";if(!state.users.some(u=>u.id===active))active=state.users[0].id;render();}
+      catch(error){storageError="Synchronisation interrompue : "+error.message;toast(storageError);}
+    });
+    render();if(storageError){$("form-feedback").textContent=storageError;toast(storageError);}
+  </script>
+</body>
+</html>
